@@ -41,7 +41,16 @@ A complete Flappy Bird game implementation with user authentication and global l
 - JWT authentication
 - bcrypt for password hashing
 
-## Setup Instructions
+## Platform Foundations (Sprint 0)
+- **Dockerized Environment**: Ready for local development and production with Docker Compose.
+- **CI Pipeline**: Automated linting and testing via GitHub Actions.
+- **Environment Templates**: Pre-configured `.env.example`.
+- **Deployment & Rollback**: Documented procedures in [DEPLOYMENT.md](./DEPLOYMENT.md).
+
+## Setup Instructions (Docker)
+1. Clone the repo.
+2. `cp .env.example .env`
+3. `docker-compose up --build`
 
 ### Prerequisites
 - Node.js (v14 or higher)

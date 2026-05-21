@@ -53,9 +53,9 @@ router.get('/leaderboard',
     try {
       let dateFilter = '';
       if (period === 'daily') {
-        dateFilter = "AND scores.created_at >= NOW() - INTERVAL '1 day'";
+        dateFilter = 'AND scores.created_at >= NOW() - INTERVAL \'1 day\'';
       } else if (period === 'weekly') {
-        dateFilter = "AND scores.created_at >= NOW() - INTERVAL '7 days'";
+        dateFilter = 'AND scores.created_at >= NOW() - INTERVAL \'7 days\'';
       }
 
       const query = `
