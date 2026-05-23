@@ -3,49 +3,34 @@
 Backend API for Paluwagan Connect - a secure, transparent, and community-driven platform for rotating savings circles.
 
 ## Tech Stack
-- **Runtime:** Node.js
+- **Runtime:** Node.js (v20)
 - **Framework:** Express.js
 - **Database:** PostgreSQL
-- **Migrations:** node-pg-migrate
-- **Auth:** JWT (RS256 planned)
+- **Cache:** Redis
+- **Containerization:** Docker & Docker Compose
+- **CI/CD:** GitHub Actions
 
 ## Getting Started
 
-### Prerequisites
-- Node.js (v18+)
-- PostgreSQL
+Refer to [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed setup and deployment instructions.
 
-### Installation
-1. Clone the repository
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Create a `.env` file from `.env.example` and fill in your database credentials:
-   ```bash
-   cp .env.example .env
-   ```
-
-### Database Migrations
-To run migrations:
+### Quick Start with Docker
 ```bash
-npm run migrate:up
+cp .env.example .env
+docker compose up -d
 ```
+The API will be available at `http://localhost:3001`.
 
-To rollback:
+## Development
 ```bash
-npm run migrate:down
-```
+# Install dependencies
+npm install --legacy-peer-deps
 
-### Running the server
-Development mode:
-```bash
-npm run dev
-```
+# Run tests
+npm test
 
-Production mode:
-```bash
-npm start
+# Run linting
+npm run lint
 ```
 
 ## API Endpoints
