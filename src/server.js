@@ -48,6 +48,10 @@ app.use((err, req, res, next) => {
   });
 });
 
-app.listen(port, '0.0.0.0', () => {
-  console.log(`Paluwagan Connect API listening on port ${port}`);
-});
+if (process.env.NODE_ENV !== 'test') {
+  app.listen(port, '0.0.0.0', () => {
+    console.log(`Paluwagan Connect API listening on port ${port}`);
+  });
+}
+
+module.exports = app;
