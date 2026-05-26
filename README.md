@@ -1,6 +1,6 @@
 # Paluwagan Connect API
 
-Backend API for Paluwagan Connect - a secure, transparent, and community-driven platform for rotating savings circles.
+Backend API for Paluwagan Connect - a secure, transparent, and community-driven platform for rotating savings circles in the Philippines.
 
 ## Tech Stack
 - **Runtime:** Node.js
@@ -8,6 +8,8 @@ Backend API for Paluwagan Connect - a secure, transparent, and community-driven 
 - **Database:** PostgreSQL
 - **Migrations:** node-pg-migrate
 - **Auth:** JWT (RS256 planned)
+- **Validation:** express-validator
+- **Testing:** Jest + Supertest
 
 ## Getting Started
 
@@ -48,15 +50,23 @@ Production mode:
 npm start
 ```
 
+### Running Tests
+To run the full test suite (integration and unit tests):
+```bash
+npm test
+```
+
 ## API Endpoints
 
 ### Health
 - `GET /api/health` - Check API status
 
 ### Auth
-- `POST /api/v1/auth/register` - Phone OTP registration stub
-- `POST /api/v1/auth/verify-otp` - OTP verification stub
-- `POST /api/v1/auth/login` - Login stub
+- `POST /api/v1/auth/register` - Phone OTP registration stub (validated)
+- `POST /api/v1/auth/verify-otp` - OTP verification stub (validated)
+- `POST /api/v1/auth/login` - Login stub (validated)
+- `GET /api/v1/auth/verification-status` - KYC status stub (JWT protected)
+- `GET /api/v1/auth/protected-sample` - Sample SEC-gated route (JWT + SEC check)
 
 ## License
 ISC

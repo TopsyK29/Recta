@@ -22,7 +22,10 @@ const generalLimiter = rateLimit({
   max: 100, // limit each IP to 100 requests per windowMs
   message: { error: { code: 'TOO_MANY_REQUESTS', message: 'Too many requests, please try again later.' } }
 });
-app.use(generalLimiter);
+
+if (process.env.NODE_ENV !== 'test') {
+  app.use(generalLimiter);
+}
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {
@@ -48,6 +51,10 @@ app.use((err, req, res, next) => {
   });
 });
 
-app.listen(port, '0.0.0.0', () => {
-  console.log(`Paluwagan Connect API listening on port ${port}`);
-});
+if (process.env.NODE_ENV !== 'test') {
+  app.listen(port, '0.0.0.0', () => {
+    console.log(`Paluwagan Connect API listening on port ${port}`);
+  });
+}
+
+module.exports = app;
