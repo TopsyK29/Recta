@@ -1,8 +1,9 @@
 const express = require('express');
 const router = express.Router();
 const { body } = require('express-validator');
-
-// TODO: Import auth controller once implemented
+const authController = require('../controllers/authController');
+const { validate } = require('../middleware/validate');
+const { auth } = require('../middleware/auth');
 
 /**
  * @route   POST /api/v1/auth/register
@@ -14,14 +15,9 @@ router.post(
   [
     body('phone_number').isMobilePhone('en-PH').withMessage('Please provide a valid Philippine mobile number'),
     body('password').isLength({ min: 6 }).withMessage('Password must be at least 6 characters long'),
+    validate
   ],
-  (req, res) => {
-    // Stub for registration
-    res.status(202).json({
-      message: 'OTP sent to your mobile number',
-      verification_token: 'stub-token'
-    });
-  }
+  authController.register
 );
 
 /**
@@ -33,20 +29,10 @@ router.post(
   '/verify-otp',
   [
     body('otp').isLength({ min: 6, max: 6 }).withMessage('OTP must be 6 digits'),
-    body('verification_token').notEmpty(),
+    body('verification_token').notEmpty().withMessage('Verification token is required'),
+    validate
   ],
-  (req, res) => {
-    // Stub for OTP verification
-    res.status(200).json({
-      message: 'Account activated successfully',
-      token: 'stub-jwt-token',
-      user: {
-        phone_number: '09123456789',
-        status: 'active',
-        sec_acknowledged: false
-      }
-    });
-  }
+  authController.verifyOTP
 );
 
 /**
@@ -57,20 +43,22 @@ router.post(
 router.post(
   '/login',
   [
-    body('phone_number').notEmpty(),
-    body('password').notEmpty(),
+    body('phone_number').notEmpty().withMessage('Phone number is required'),
+    body('password').notEmpty().withMessage('Password is required'),
+    validate
   ],
-  (req, res) => {
-    // Stub for login
-    res.status(200).json({
-      token: 'stub-jwt-token',
-      user: {
-        phone_number: '09123456789',
-        status: 'active',
-        sec_acknowledged: false
-      }
-    });
-  }
+  authController.login
+);
+
+/**
+ * @route   GET /api/v1/auth/verification-status
+ * @desc    Get current user's KYC verification status
+ * @access  Private
+ */
+router.get(
+  '/verification-status',
+  auth,
+  authController.getVerificationStatus
 );
 
 module.exports = router;
